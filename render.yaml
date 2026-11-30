@@ -4,13 +4,22 @@ services:
     runtime: node
     plan: free
     branch: redesign
+    autoDeploy: true
     buildCommand: npm install --omit=dev && npm run build
     startCommand: node server.js
     healthCheckPath: /api/razorpay?action=config
     envVars:
       - key: NODE_ENV
         value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ALLOWED_ORIGINS
+        value: https://www.kaamzo.site,https://kaamzo.site,https://kaamzo-web.onrender.com,https://kaamzo-631f4.web.app,https://kaamzo-631f4.firebaseapp.com,https://localhost,capacitor://localhost
+      - key: FAMPAY_UPI_ID
+        value: 6284194807@fam
       - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_USERNAME
         sync: false
       - key: ENCRYPTION_KEY
         sync: false
@@ -18,10 +27,26 @@ services:
         sync: false
       - key: SESSION_SECRET
         sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: ADMIN_PIN_HASH
+        sync: false
+      - key: FIREBASE_WEB_API_KEY
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIRESTORE_DATABASE_ID
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
       - key: FAMPAY_API_KEY
         sync: false
-      - key: FAMPAY_UPI_ID
-        value: 6284194807@fam
       - key: SMTP_USER
         sync: false
       - key: SMTP_PASS
